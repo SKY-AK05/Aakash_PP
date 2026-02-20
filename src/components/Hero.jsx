@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import HeroImage from '../assets/your-image.jpg';
 
 const Hero = () => {
   return (
@@ -34,7 +35,7 @@ const Hero = () => {
           >
             {/* Replace this src with your person image */}
             <img 
-              src="src\assets\your-image.jpg" 
+              src={HeroImage} 
               alt="Aakash K" 
               className="w-full max-w-md h-auto object-contain"
             />
