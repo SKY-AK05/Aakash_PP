@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #ff4d00;
+  --color-brand-red: #ff3131;
+  --color-dark-bg: #000000;
+  
+  --font-heading: "Syne", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-brush: "Permanent Marker", cursive;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-white font-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-brand-orange to-brand-red;
+  }
+
+  .gradient-bg {
+    @apply bg-linear-to-r from-brand-orange to-brand-red;
+  }
+
+  .gradient-border {
+    position: relative;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .gradient-border::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    margin: -1px;
+    border-radius: inherit;
+    background: linear-gradient(to right, #ff4d00, #ff0000);
+  }
+}
+
+@font-face {
+  font-family: "Syne";
+  src: url("https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap");
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+}
