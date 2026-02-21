@@ -90,15 +90,27 @@ const ReelsShowcase = () => {
               {reels.map((reel, index) => (
                 <motion.div
                   key={reel.id}
-                  onMouseEnter={() => setHoveredIndex(index)}
-                  onMouseLeave={() => setHoveredIndex(null)}
+                  onMouseEnter={() => {
+                    setHoveredIndex(index);
+                    const iframe = document.getElementById(`reel-iframe-${reel.id}`);
+                    if (iframe) {
+                      iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+                    }
+                  }}
+                  onMouseLeave={() => {
+                    setHoveredIndex(null);
+                    const iframe = document.getElementById(`reel-iframe-${reel.id}`);
+                    if (iframe) {
+                      iframe.contentWindow.postMessage('{"event":"command","func":"mute","args":""}', '*');
+                    }
+                  }}
                   onClick={() => setSelectedReel(reel)}
                   animate={{
                     scale: hoveredIndex === index ? 1.05 : 1,
                     opacity: hoveredIndex === null ? 1 : hoveredIndex === index ? 1 : 0.5
                   }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="flex-shrink-0 cursor-pointer relative overflow-visible"
+                  className="shrink-0 cursor-pointer relative overflow-visible"
                   style={{ transformOrigin: 'center center' }}
                 >
                   <div
@@ -107,25 +119,18 @@ const ReelsShowcase = () => {
                     }`}
                   >
                     {/* Thumbnail with 9:16 aspect ratio */}
-                    <div className="w-64 aspect-[9/16] bg-gray-900 relative">
-                      <img
-                        src={reel.thumbnail}
-                        alt={reel.title}
-                        className="w-full h-full object-cover"
-                      />
-                      
-                      {/* Overlay on hover */}
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div className="text-center">
-                          <div className="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center mx-auto mb-2">
-                            <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                              <path d="M8 5v14l11-7z"/>
-                            </svg>
-                          </div>
-                          <p className="text-white text-sm font-semibold">Click to Play</p>
-                        </div>
+                    <div className="w-64 aspect-9/16 bg-gray-900 relative">
+                      <div className="absolute inset-0">
+                        <iframe
+                          id={`reel-iframe-${reel.id}`}
+                          src={`${reel.videoUrl}&controls=0&loop=1&enablejsapi=1&origin=${window.location.origin}&playlist=${reel.videoUrl.split('/embed/')[1].split('?')[0]}`}
+                          className="w-full h-full pointer-events-none scale-110"
+                          style={{ border: 0 }}
+                          allow="autoplay; encrypted-media"
+                          title={reel.title}
+                        />
                       </div>
-
+                      
                       {/* Category Badge */}
                       <div className="absolute top-3 left-3">
                         <span className="px-3 py-1 bg-red-600/90 backdrop-blur-sm text-white text-xs font-semibold rounded-full">
@@ -170,7 +175,7 @@ const ReelsShowcase = () => {
               className="relative w-full max-w-md mx-auto"
             >
               {/* 9:16 aspect ratio container */}
-              <div className="aspect-[9/16] bg-black rounded-lg overflow-hidden shadow-2xl">
+              <div className="aspect-9/16 bg-black rounded-lg overflow-hidden shadow-2xl">
                 <iframe
                   src={selectedReel.videoUrl}
                   title={selectedReel.title}
